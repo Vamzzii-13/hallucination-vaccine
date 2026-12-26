@@ -28,9 +28,18 @@ model without retraining it:
 
 ## Architecture
 
-![System architecture](docs/images/architecture.png)
+![Figure 1: Hallucination Vaccine architecture](docs/images/architecture.png)
 
-Printable versions: [colour PDF](HV_System_Architecture.pdf) · [black-and-white PDF](HV_System_Architecture_BW.pdf)
+**Figure 1. Architecture of Hallucination Vaccine.** **(a) Inference.** Hidden states from layers 12, 16 and 20 of the
+frozen LLM feed three probes. The router and the pre-generation probe read the last prompt token of question *x*; the
+answer probe reads the mean over the tokens of answer *y*. Risk is high when *p*<sub>pre</sub> ≥ 0.953, in which case no
+answer is generated and verification starts at the extraction step, or when *p* ≥ 0.35. High-risk answers are checked
+against Wikipedia, and *ŷ* is the replacement answer extracted from an article. Questions about future events skip
+verification and are declined directly. **(b) Probe training.** The answer and pre-generation probes learn from 13,633
+labelled answers. The threshold keeps the false intervention rate (FIR), the share of correct answers refused, at or below 10% on
+validation data. The router is trained separately on 6,940 prompts.
+
+[Figure 1 as a PDF](docs/architecture.pdf)
 
 | Component | Model | Role |
 |---|---|---|
@@ -143,7 +152,7 @@ Use a well-cooled machine: the full pipeline keeps the GPU busy for hours.
 ```
 ├── model.py                  the chatbot
 ├── compare.py                before / after / strict comparison
-├── docs/images/              images used in this README
+├── docs/                     architecture figure and README images
 └── hallucination_vaccine/
     ├── configs/              model, data and training settings
     ├── src/                  probes, inference, retrieval, reader, verifier, data loaders

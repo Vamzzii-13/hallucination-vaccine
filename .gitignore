@@ -10,6 +10,6 @@ hallucination_vaccine/results/**/*.pt
 
 # local only: review slides (personal details), duplicate images, intermediate test runs
 *.pptx
-/HV_System_Architecture*.png
+/HV_System_Architecture*
 hallucination_vaccine/results/tricky50_run*.txt
 hallucination_vaccine/results/**/tricky_test_run*.json
