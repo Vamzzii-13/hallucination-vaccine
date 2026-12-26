@@ -28,7 +28,7 @@ model without retraining it:
 
 ## Architecture
 
-![Figure 1: Hallucination Vaccine architecture](docs/images/architecture.png)
+![Figure 1: Hallucination Vaccine architecture](docs/images/figure1_architecture.png)
 
 **Figure 1. Architecture of Hallucination Vaccine.** **(a) Inference.** Hidden states from layers 12, 16 and 20 of the
 frozen LLM feed three probes. The router and the pre-generation probe read the last prompt token of question *x*; the
