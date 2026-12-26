@@ -1,0 +1,45 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cuda",
+  "questions": 9000,
+  "records": 9000,
+  "seconds_this_run": 1462.7,
+  "per_source": {
+    "triviaqa": {
+      "n": 5000,
+      "abstained": 38,
+      "correct": 1339,
+      "hallucinated": 3623,
+      "accuracy_on_answered": 0.2699,
+      "truncated": 900,
+      "mean_answer_tokens": 33.3
+    },
+    "nq": {
+      "n": 2500,
+      "abstained": 69,
+      "correct": 333,
+      "hallucinated": 2098,
+      "accuracy_on_answered": 0.137,
+      "truncated": 607,
+      "mean_answer_tokens": 37.2
+    },
+    "sciq": {
+      "n": 1500,
+      "abstained": 1,
+      "correct": 557,
+      "hallucinated": 942,
+      "accuracy_on_answered": 0.3716,
+      "truncated": 584,
+      "mean_answer_tokens": 41.8
+    },
+    "all": {
+      "n": 9000,
+      "abstained": 108,
+      "correct": 2229,
+      "hallucinated": 6663,
+      "accuracy_on_answered": 0.2507,
+      "truncated": 2091,
+      "mean_answer_tokens": 35.8
+    }
+  }
+}

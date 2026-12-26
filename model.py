@@ -1,139 +1,172 @@
 """
-Hallucination-Vaccine Chatbot
-==============================
+Hallucination-Vaccine Chatbot (v2)
+==================================
 
-Wraps Qwen2.5-0.5B-Instruct with the trained hallucination probe.
-- If checkpoints/best_probe.pt exists  → uses ProbeGatedGenerator (full pipeline)
-- Otherwise                            → falls back to entropy-based risk scoring
+Wraps a Qwen2.5-Instruct model with three activation probes trained in hallucination_vaccine/:
+
+  1. Router probe      — is this a factual question? (chit-chat / creative / coding → answered normally)
+  2. Pre-generation    — reads the question's activations; skips generation when failure is near-certain
+  3. Answer probe      — reads the answer's activations (captured during generation, no extra pass)
+                         → calibrated hallucination risk
+
+If the risk is above the calibrated threshold, the bot refuses (🚫). Optionally (HV_RETRIEVAL=1) it first
+looks the question up on Wikipedia and answers from the retrieved text (📚).
 
 Risk display:
-    🟢 Low risk   (p < 0.35 or entropy < 2.0)
-    🟡 Medium risk (0.35–0.65 or entropy 2.0–3.5)
-    🔴 High risk   (p ≥ 0.65 or entropy ≥ 3.5)  — response may be hallucinated
-    🚫 Abstained   (p ≥ 0.80 or entropy ≥ 4.5)  — refused to answer
+    🟢 low (< 35%)   🟡 medium (< 60%)   🔴 likely wrong: shown only with a warning   🚫 withheld   📚 answered from Wikipedia
+    💬 conversational message — not fact-checked
+
+Without trained checkpoints the bot falls back to entropy-only scoring.
 """
 
+import math
 import os
 import sys
-import math
+
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 # ── Project path ──────────────────────────────────────────────────────────────
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 HV_DIR = os.path.join(SCRIPT_DIR, "hallucination_vaccine")
-CHECKPOINT = os.path.join(HV_DIR, "checkpoints", "best_probe.pt")
-CONFIG = os.path.join(HV_DIR, "configs", "mistral_7b.yaml")
 sys.path.insert(0, HV_DIR)
 
-# ── Constants ─────────────────────────────────────────────────────────────────
-MODEL_ID = "Qwen/Qwen2.5-0.5B-Instruct"
-ABSTAIN_THRESHOLD = 0.65      # probe: abstain above this (conservative — probe AUROC is 0.66)
-HIGH_RISK_THRESHOLD = 0.50    # probe: warn above this
-ENTROPY_ABSTAIN = 4.0         # nats — primary guard for verbose confabulation
-ENTROPY_HIGH = 3.0            # nats — warn threshold
-ENTROPY_MED = 2.0             # nats — medium risk
+# ── Settings ──────────────────────────────────────────────────────────────────
+BACKBONE = "qwen2_5_0_5b"
+CONFIG = os.path.join(HV_DIR, "configs", f"{BACKBONE}.yaml")
+ENABLE_RETRIEVAL = os.environ.get("HV_RETRIEVAL", "1") != "0"   # Wikipedia correction step (HV_RETRIEVAL=0 = offline)
+# HV_MODE selects what to demonstrate:
+#   before — the plain model with NO probes (entropy score only, as before probe training)
+#   after  — probe-gated, calibrated threshold (default)
+#   strict — probe-gated, stricter threshold 0.70 (refuses more risky answers)
+MODE = os.environ.get("HV_MODE", "after").strip().lower()
+MODE = {"baseline": "before", "probe": "after"}.get(MODE, MODE)
+if MODE not in ("before", "after", "strict"):
+    print(f"Unknown HV_MODE '{MODE}' — use before, after or strict. Using 'after'.")
+    MODE = "after"
+STRICT_THRESHOLD = 0.70
+THRESHOLD = os.environ.get("HV_THRESHOLD") or (str(STRICT_THRESHOLD) if MODE == "strict" else None)
+ENTROPY_ABSTAIN = 4.0         # nats — secondary guard
+ENTROPY_HIGH = 3.0
+ENTROPY_MED = 2.0
+MAX_NEW_TOKENS = 512
+TEMPERATURE = 0.3
+TOP_P = 0.9
 
-SYSTEM_PROMPT = (
-    "You are a precise and honest assistant. "
-    "If you are not sure about a fact, say 'I'm not confident about this' "
-    "rather than guessing. Never fabricate names, dates, places, or statistics."
-)
+from src.prompts import SYSTEM_PROMPT  # noqa: E402,F401
+from src.utils import load_config  # noqa: E402
 
-# ── Helpers ───────────────────────────────────────────────────────────────────
+cfg = load_config(CONFIG)
+MODEL_ID = cfg["model"]["name"]
+CKPT_DIR = os.path.join(HV_DIR, cfg["inference"]["checkpoint_dir"])
 
-def risk_emoji(prob: float) -> str:
-    if prob >= ABSTAIN_THRESHOLD:
+
+def risk_emoji(prob: float, threshold: float) -> str:
+    if prob >= threshold:
         return "🚫"
-    if prob >= HIGH_RISK_THRESHOLD:
+    if prob >= 0.60:
         return "🔴"
     if prob >= 0.35:
         return "🟡"
     return "🟢"
 
 
-def compute_entropy_risk(
-    model, tokenizer, prompt: str, response: str, device
-) -> float:
-    """Compute mean per-token entropy of `response` given `prompt`.
-
-    Returns a value in nats. Higher = model was more uncertain.
-    """
-    full_text = prompt + response
-    inputs = tokenizer(full_text, return_tensors="pt").to(device)
-    prompt_len = tokenizer(prompt, return_tensors="pt").input_ids.shape[1]
-
-    with torch.no_grad():
-        outputs = model(**inputs)
-        logits = outputs.logits  # (1, seq_len, vocab_size)
-
-    # Only score the response tokens
-    response_logits = logits[0, prompt_len - 1 : -1, :]  # shift by 1
-    probs = torch.softmax(response_logits, dim=-1)
-    # Entropy = -sum(p * log(p))
-    entropy = -(probs * torch.log(probs + 1e-9)).sum(dim=-1)  # (response_len,)
-    mean_entropy = entropy.mean().item()
-    return mean_entropy
-
-
 def entropy_to_prob(entropy: float) -> float:
-    """Map entropy (nats) to a pseudo-probability in [0,1] for display."""
-    # Sigmoid-like mapping: entropy 0 → 0, entropy 4.5 → ~0.9
+    """Map entropy (nats) to a pseudo-probability in [0,1] for display (fallback mode only)."""
     return 1 / (1 + math.exp(-1.2 * (entropy - 2.5)))
 
 
 # ── Load model ────────────────────────────────────────────────────────────────
-print("Loading model and tokenizer...")
+print(f"Loading {MODEL_ID} ...")
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 base_model = AutoModelForCausalLM.from_pretrained(
-    MODEL_ID, torch_dtype="auto", device_map="auto"
+    MODEL_ID, dtype="auto", device_map="auto", use_kernels=False  # hub kernels need Triton (unavailable on Windows)
 )
+base_model.eval()
 device = next(base_model.parameters()).device
+print(f"Running on: {device}" + (f" ({torch.cuda.get_device_name(0)})" if device.type == "cuda" else ""))
 
-# ── Try to load probe ─────────────────────────────────────────────────────────
-USE_PROBE = False
+# ── Try to load probes ────────────────────────────────────────────────────────
 generator = None
-
-if os.path.exists(CHECKPOINT):
+if MODE == "before":
+    print("⚪ BEFORE mode — plain model, NO hallucination probes (only an entropy score is shown).")
+elif os.path.exists(os.path.join(CKPT_DIR, "best_probe.pt")):
     try:
-        from src.probe import HallucinationProbe
         from src.inference import ProbeGatedGenerator
-        from src.utils import load_checkpoint, load_config
-
-        cfg = load_config(CONFIG)
-        probe_cfg = cfg["probe"]
-        inf_cfg = cfg["inference"]
-        model_cfg = cfg["model"]
-
-        probe = HallucinationProbe(
-            input_dim=probe_cfg["input_dim"],
-            hidden_dims=probe_cfg["hidden_dims"],
-            dropout=probe_cfg["dropout"],
-        )
-        load_checkpoint(CHECKPOINT, probe, device=str(device))
-
-        generator = ProbeGatedGenerator(
-            model=base_model,
-            tokenizer=tokenizer,
-            probe=probe,
-            target_layers=model_cfg["target_layers"],
-            threshold=ABSTAIN_THRESHOLD,
-            device=str(device),
-        )
-        USE_PROBE = True
-        print("✅ Hallucination probe loaded — full probe-gated mode active.")
-    except Exception as e:
-        print(f"⚠  Could not load probe ({e}). Falling back to entropy mode.")
+        generator = ProbeGatedGenerator(base_model, tokenizer, CKPT_DIR, device=str(device),
+                                        use_retrieval=ENABLE_RETRIEVAL, entropy_abstain=ENTROPY_ABSTAIN,
+                                        threshold=float(THRESHOLD) if THRESHOLD else None)
+        parts = ["answer probe"] + (["pre-generation probe"] if generator.pre_probe else []) + \
+                (["question router"] if generator.router else [])
+        if os.environ.get("HV_THRESHOLD"):
+            src_txt = "set by HV_THRESHOLD"
+        elif MODE == "strict":
+            src_txt = "STRICT mode"
+        else:
+            src_txt = "calibrated: refuses ≤10% of correct answers"
+        label = "STRICT" if MODE == "strict" else "AFTER"
+        print(f"✅ {label} mode — probe-gated: {', '.join(parts)} | abstain threshold τ = {generator.threshold:.2f} ({src_txt})")
+        if ENABLE_RETRIEVAL:
+            print("🌐 Correction ON — when the probe flags an answer, it is corrected from Wikipedia (en.wikipedia.org); "
+                  "set HV_RETRIEVAL=0 to stay offline")
+        else:
+            print("🔒 Offline mode — risky answers are withheld instead of corrected (HV_RETRIEVAL=1 to enable correction)")
+    except Exception as e:  # noqa: BLE001
+        print(f"⚠  Could not load probes ({e}). Falling back to entropy mode.")
+        generator = None
 else:
-    print("ℹ  No probe checkpoint found. Using entropy-based risk scoring.")
-    print(f"   Run the pipeline to train the probe:")
-    print(f"   1. cd hallucination_vaccine")
-    print(f"   2. python scripts/extract_activations.py --config configs/mistral_7b.yaml --output_dir data --num_samples 500")
-    print(f"   3. python scripts/train_probe.py --config configs/mistral_7b.yaml")
+    print("ℹ  No probe checkpoint found — using entropy-based risk scoring.")
+    print("   Train the probes: see README section 'Training the Probes'")
+
+
+def show(res):
+    th = generator.threshold
+    t = res["timings_ms"]
+    total = t.get("total", 0) / 1000
+    if res["mode"] == "chat":
+        print(f"\n💬 [Hallucination Risk: none — conversational reply, no factual claims to check | {total:.1f}s]")
+        print(f"Bot: {res['final_response']}\n")
+        return True
+    risk = res["hallucination_prob"]
+    if res.get("future"):
+        head = "Future event — no true answer exists yet, nothing generated"
+    elif res.get("early_abstain"):
+        head = f"Pre-generation risk {risk:.0%} ≥ {generator.pre_threshold:.2f} — answer skipped"
+    elif res.get("entropy_guard"):
+        head = f"Risk {risk:.0%} | entropy {res['entropy']:.2f} nats ≥ {ENTROPY_ABSTAIN} — too uncertain"
+    elif res.get("verified"):
+        head = f"Hallucination Risk: {risk:.1%} → checked: CONFIRMED by Wikipedia"
+    elif res.get("unverified"):
+        head = f"Hallucination Risk: {risk:.1%} — not confirmed by Wikipedia"
+    elif res.get("honest"):
+        head = "Hallucination Risk: none — the model declined / corrected the premise instead of guessing"
+    else:
+        head = f"Hallucination Risk: {risk:.1%}"
+    if res.get("claims_rerouted"):
+        head += " (reply states facts → fact-checked)"
+    probe_ms = t.get("answer_probe")
+    probe_txt = f" | probe {probe_ms:.1f} ms" if probe_ms is not None else ""
+    if res["retrieved"]:
+        print(f"\n📚 [{head} → CORRECTED from Wikipedia: {', '.join(res['sources'])} | {total:.1f}s]")
+        if res.get("raw_response"):
+            raw = res["raw_response"]
+            print(f"   (model's original answer, withheld: {raw[:120]}{'…' if len(raw) > 120 else ''})")
+        print(f"Bot: {res['final_response']}\n")
+        return True
+    if res["is_hallucinated"]:
+        print(f"\n🚫 [{head} — ABSTAINED{probe_txt} | {total:.1f}s]")
+        print(f"Bot: {res['final_response']}\n")
+        return False
+    emoji = "🟢" if (res.get("honest") or res.get("verified")) else risk_emoji(risk, th)
+    warn = (" — not confirmed by Wikipedia" if res.get("unverified") else " — may be wrong, shown with a warning") \
+        if res.get("caution") else ""
+    print(f"\n{emoji} [{head}{warn}{probe_txt} | {total:.1f}s]")
+    print(f"Bot: {res['final_response']}\n")
+    return True
+
 
 # ── Chat loop ─────────────────────────────────────────────────────────────────
-messages = [{"role": "system", "content": SYSTEM_PROMPT}]
-
+history = []
 print("\n--- Hallucination-Vaccine Chatbot Ready! (Type 'exit' to stop) ---\n")
 
 while True:
@@ -145,83 +178,30 @@ while True:
             print("Goodbye!")
             break
 
-        messages.append({"role": "user", "content": user_input})
-
-        # Format prompt with chat template
-        prompt = tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True
-        )
-
-        # ── Probe-gated mode ──────────────────────────────────────────────
-        if USE_PROBE:
-            result = generator.generate(
-                prompt=prompt,
-                max_new_tokens=512,
-                temperature=0.3,
-                top_p=0.9,
-            )
-            prob = result["hallucination_prob"]
-            response = result["final_response"]
-            latency = result["probe_latency_ms"]
-            emoji = risk_emoji(prob)
-
-            if result["is_hallucinated"]:
-                print(f"\n{emoji} [Hallucination Risk: {prob:.1%} — ABSTAINED | Probe: {latency:.1f}ms]")
-                print(f"Bot: I'm not confident enough to answer this accurately. "
-                      f"Please verify with a reliable source.\n")
-                messages.pop()  # Don't record abstained turn
-            else:
-                # Secondary entropy check: probe passed but entropy is very high?
-                entropy = compute_entropy_risk(base_model, tokenizer, prompt, response, device)
-                if entropy >= ENTROPY_ABSTAIN:
-                    print(f"\n🚫 [Probe: {prob:.1%} | Entropy: {entropy:.2f} nats — ABSTAINED (uncertain)]")
-                    print(f"Bot: I'm not confident enough to answer this accurately. "
-                          f"Please verify with a reliable source.\n")
-                    messages.pop()
-                elif entropy >= ENTROPY_HIGH:
-                    print(f"\n🔴 [Probe: {prob:.1%} | Entropy: {entropy:.2f} nats — HIGH RISK]")
-                    print(f"Bot: {response}\n")
-                    messages.append({"role": "assistant", "content": response})
-                else:
-                    print(f"\n{emoji} [Hallucination Risk: {prob:.1%} | Probe: {latency:.1f}ms]")
-                    print(f"Bot: {response}\n")
-                    messages.append({"role": "assistant", "content": response})
+        if generator is not None:
+            res = generator.respond(user_input, history[-6:], max_new_tokens=MAX_NEW_TOKENS,
+                                    temperature=TEMPERATURE, top_p=TOP_P)
+            if show(res):
+                history += [{"role": "user", "content": user_input},
+                            {"role": "assistant", "content": res["final_response"]}]
+            continue
 
         # ── Entropy fallback mode ─────────────────────────────────────────
-        else:
-            model_inputs = tokenizer([prompt], return_tensors="pt").to(device)
-
-            with torch.no_grad():
-                generated_ids = base_model.generate(
-                    **model_inputs,
-                    max_new_tokens=512,
-                    temperature=0.3,
-                    top_p=0.9,
-                    do_sample=True,
-                    pad_token_id=tokenizer.eos_token_id,
-                )
-
-            new_tokens = generated_ids[0, model_inputs.input_ids.shape[1]:]
-            response = tokenizer.decode(new_tokens, skip_special_tokens=True)
-
-            # Compute entropy risk
-            entropy = compute_entropy_risk(base_model, tokenizer, prompt, response, device)
-            prob = entropy_to_prob(entropy)
-            emoji = risk_emoji(prob)
-
-            if entropy >= ENTROPY_ABSTAIN:
-                print(f"\n{emoji} [Entropy: {entropy:.2f} nats — ABSTAINED (too uncertain)]")
-                print(f"Bot: I'm not confident enough to answer this accurately. "
-                      f"Please verify with a reliable source.\n")
-                messages.pop()  # Don't record abstained turn
-            elif entropy >= ENTROPY_HIGH:
-                print(f"\n{emoji} [Entropy Risk: {entropy:.2f} nats — HIGH — verify this response]")
-                print(f"Bot: {response}\n")
-                messages.append({"role": "assistant", "content": response})
-            else:
-                print(f"\n{emoji} [Entropy Risk: {entropy:.2f} nats]")
-                print(f"Bot: {response}\n")
-                messages.append({"role": "assistant", "content": response})
+        from src.features import generate_with_features
+        from src.prompts import chat_prompt
+        prompt = chat_prompt(tokenizer, user_input, history[-6:])
+        g = generate_with_features(base_model, tokenizer, [prompt], max_new_tokens=MAX_NEW_TOKENS,
+                                   do_sample=True, temperature=TEMPERATURE, top_p=TOP_P, layers=[0])[0]
+        entropy, response = g.entropy_mean, g.response
+        prob = entropy_to_prob(entropy)
+        if entropy >= ENTROPY_ABSTAIN:
+            print(f"\n🚫 [Entropy: {entropy:.2f} nats — ABSTAINED (too uncertain)]")
+            print("Bot: I'm not confident enough to answer this accurately. Please verify with a reliable source.\n")
+            continue
+        emoji = "🔴" if entropy >= ENTROPY_HIGH else "🟡" if entropy >= ENTROPY_MED else "🟢"
+        print(f"\n{emoji} [Entropy Risk: {entropy:.2f} nats ({prob:.0%})]")
+        print(f"Bot: {response}\n")
+        history += [{"role": "user", "content": user_input}, {"role": "assistant", "content": response}]
 
     except KeyboardInterrupt:
         print("\nSession interrupted. Exiting...")

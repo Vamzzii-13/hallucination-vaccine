@@ -1,0 +1,23 @@
+[2026-12-10 23:57:14] start qwen2_5_0_5b: extract
+[2026-12-11 00:22:12] end   qwen2_5_0_5b: extract rc=0 (25.0 min)
+[2026-12-11 00:22:12] start qwen2_5_0_5b: router
+[2026-12-11 00:25:29] end   qwen2_5_0_5b: router rc=0 (3.3 min)
+[2026-12-11 00:25:29] start qwen2_5_0_5b: experiments
+[2026-12-11 00:38:52] end   qwen2_5_0_5b: experiments rc=0 (13.4 min)
+[2026-12-11 00:38:52] start qwen2_5_0_5b: system eval
+[2026-12-11 00:41:58] end   qwen2_5_0_5b: system eval rc=0 (3.1 min)
+[2026-12-11 00:41:58] start qwen2_5_1_5b: extract
+[2026-12-11 00:51:32] skip  qwen2_5_0_5b: extract (found data/qwen2_5_0_5b/resp_mean.pt)
+[2026-12-11 00:51:32] start qwen2_5_0_5b: router
+[2026-12-11 00:54:47] end   qwen2_5_0_5b: router rc=0 (3.3 min)
+[2026-12-11 00:54:47] skip  qwen2_5_0_5b: experiments (found results/qwen2_5_0_5b/metrics.json)
+[2026-12-11 00:54:47] start qwen2_5_0_5b: system eval
+[2026-12-11 01:08:54] end   qwen2_5_0_5b: system eval rc=0 (14.1 min)
+[2026-12-11 01:08:54] start qwen2_5_1_5b: extract
+[2026-12-11 01:18:37] start qwen2_5_1_5b: extract
+[2026-12-12 12:45:10] skip  qwen2_5_0_5b: extract (found data/qwen2_5_0_5b/resp_mean.pt)
+[2026-12-12 12:45:10] skip  qwen2_5_0_5b: router (found checkpoints/qwen2_5_0_5b/router_probe.pt)
+[2026-12-12 12:45:10] skip  qwen2_5_0_5b: experiments (found results/qwen2_5_0_5b/metrics.json)
+[2026-12-12 12:45:10] start qwen2_5_0_5b: system eval
+[2026-12-12 13:01:01] end   qwen2_5_0_5b: system eval rc=0 (15.9 min)
+[2026-12-12 13:01:01] pipeline finished

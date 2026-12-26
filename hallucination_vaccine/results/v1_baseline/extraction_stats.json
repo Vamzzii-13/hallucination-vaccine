@@ -1,0 +1,10 @@
+{
+  "questions": 4000,
+  "kept": 3985,
+  "abstained_dropped": 15,
+  "hallucinated": 3250,
+  "correct": 735,
+  "model_accuracy_on_kept": 0.18444165587425232,
+  "seconds": 930.8,
+  "device": "cuda"
+}

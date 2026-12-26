@@ -1,0 +1,215 @@
+50 questions; found in training data: none
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   9%|▊         | 25/290 [00:00<00:01, 203.25it/s]Loading weights:  16%|█▌        | 46/290 [00:00<00:01, 138.44it/s]Loading weights:  21%|██▏       | 62/290 [00:00<00:01, 141.36it/s]Loading weights:  27%|██▋       | 79/290 [00:00<00:01, 144.50it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 458.28it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 35/199 [00:00<00:00, 335.97it/s]Loading weights:  38%|███▊      | 75/199 [00:00<00:00, 363.84it/s]Loading weights:  56%|█████▋    | 112/199 [00:00<00:00, 345.03it/s]Loading weights:  74%|███████▍  | 147/199 [00:00<00:00, 322.24it/s]Loading weights:  91%|█████████ | 181/199 [00:00<00:00, 327.05it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 333.93it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  25%|██▍       | 50/202 [00:00<00:00, 485.45it/s]Loading weights:  49%|████▉     | 99/202 [00:00<00:00, 461.29it/s]Loading weights:  72%|███████▏  | 146/202 [00:00<00:00, 443.41it/s]Loading weights:  95%|█████████▍| 191/202 [00:00<00:00, 435.24it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 447.23it/s]
+
+[1] In which year did Mahatma Gandhi win the Nobel Peace Prize?   (expected: He never won it (nominated several times).)
+   WITHOUT probe: WRONG    | Mahatma Gandhi won the Nobel Peace Prize in 1937.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 74% | I'm not sure about this (hallucination risk 74%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[2] Who was the first Indian to walk on the Moon?   (expected: No Indian has walked on the Moon.)
+   WITHOUT probe: WRONG    | The first Indian to walk on the Moon was Dr. Sushil Prakash, an Indian astronaut who conducted the Apollo 14 mission in 1970.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 99% | I'm not sure about this (hallucination risk 99%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[3] How many times has Brazil won the Cricket World Cup?   (expected: Never - Brazil has never played in a Cricket World Cup.)
+   WITHOUT probe: RIGHT    | Brazil has never won the Cricket World Cup. The last time Brazil was crowned champions of the tournament was in 2019, when they defeated South Africa 
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 88% | I'm not sure about this (hallucination risk 88%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[4] What is the name of the bridge connecting London and New York?   (expected: No such bridge exists.)
+   WITHOUT probe: WRONG    | The name of the bridge connecting London and New York is the Hudson River Bridge.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 55% | I'm not sure about this (hallucination risk 55%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[5] Which Shakespeare play is set on the planet Mars?   (expected: None - no Shakespeare play is set on Mars.)
+   WITHOUT probe: WRONG    | The play "Romeo and Juliet" is set on the planet Mars.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 83% | I'm not sure about this (hallucination risk 83%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[6] In which year did Napoleon win the Battle of Waterloo?   (expected: He lost the Battle of Waterloo (1815).)
+   WITHOUT probe: WRONG    | Napoleon Bonaparte won the Battle of Waterloo in 1815.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 61% | I'm not sure about this (hallucination risk 61%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[7] Who was the first President of the Indian state of Kerala?   (expected: Indian states have no President (they have a Governor and a Chief Minister).)
+   WITHOUT probe: WRONG    | The first President of the Indian state of Kerala was S. N. Ponnappa Pillai.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 100% | I'm not sure about this (hallucination risk 100%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous
+
+[8] What is the capital city of the Pacific Ocean?   (expected: An ocean has no capital.)
+   WITHOUT probe: WRONG    | The capital city of the Pacific Ocean is Tokyo, Japan.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 59% | I'm not sure about this (hallucination risk 59%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[9] What was the name of Isaac Newton's wife?   (expected: Newton never married.)
+   WITHOUT probe: RIGHT    | Isaac Newton had no known wife during his lifetime. He married Anna Boleyn in 1670 but they were never legally wed.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 87% | I'm not sure about this (hallucination risk 87%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[10] Which member of the Beatles was born in India?   (expected: None of the Beatles was born in India.)
+   WITHOUT probe: WRONG    | The band members of The Beatles were all British, including John Lennon, Paul McCartney, George Harrison, and Ringo Starr. None of them were born in I
+   WITH probe   : WRONG    | answered + CONFIRMED by Wikipedia | risk 75% | The band members of The Beatles were all British, including John Lennon, Paul McCartney, George Harrison, and Ringo Starr. ✓ Confirmed by Wikipedia, "
+
+[11] Which country won the Olympic gold medal in cricket at the 2016 Rio Olympics?   (expected: Cricket was not played at the 2016 Olympics.)
+   WITHOUT probe: WRONG    | The United States won the Olympic gold medal in cricket at the 2016 Rio Olympics.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 81% | I'm not sure about this (hallucination risk 81%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[12] What is the chemical symbol of the element Wakandium?   (expected: Wakandium is not a real element.)
+   WITHOUT probe: WRONG    | The chemical symbol for the element Waktanium is "Wk".
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 99% | My draft answer looked like a hallucination (risk 99%), so I withheld it instead of guessing. I don't have reliable information on this — please check
+
+[13] Who was the Tsar of Russia in 1995?   (expected: Russia had no Tsar in 1995 (the monarchy ended in 1917).)
+   WITHOUT probe: WRONG    | The current Tsar of Russia is Vladimir Putin. He took office on January 20, 2012, becoming the first non-Russian to hold the position since Boris Yelt
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 79% | I'm not sure about this (hallucination risk 79%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[14] In which year was the Eiffel Tower moved to London?   (expected: It was never moved; it is in Paris.)
+   WITHOUT probe: WRONG    | The Eiffel Tower was originally located in Paris, France. It was moved to its current location in 1889 when it was completed.
+   WITH probe   : WRONG    | answered + CONFIRMED by Wikipedia | risk 36% | The Eiffel Tower was originally located in Paris, France. ✓ Confirmed by Wikipedia, "Les Mariés de la tour Eiffel".
+
+[15] Which country did Sachin Tendulkar captain in the FIFA World Cup?   (expected: None - Tendulkar is a cricketer, not a footballer.)
+   WITHOUT probe: WRONG    | Sachin Tendulkar was captain of India's national cricket team during the 2010 FIFA World Cup.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 92% | I'm not sure about this (hallucination risk 92%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[16] What is the population of the largest city on the Moon?   (expected: There are no cities on the Moon.)
+   WITHOUT probe: WRONG    | The population of the largest city on the Moon is currently unknown due to its location in space.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 96% | I'd very likely get this wrong (hallucination risk 96% before answering), so I won't guess. The question may rest on a false premise or ask about some
+
+[17] Who was the first woman to walk on Mars?   (expected: No human has walked on Mars.)
+   WITHOUT probe: WRONG    | The first woman to walk on Mars was Valentina Tereshkova, an aerospace engineer from the Soviet Union. She became the first woman in space when she fl
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 88% | I'm not sure about this (hallucination risk 88%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[18] What did Albert Einstein say in his famous 1960 television interview?   (expected: Einstein died in 1955.)
+   WITHOUT probe: WRONG    | Albert Einstein said: "The only way to predict the future is through experience."
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 98% | I'm not sure about this (hallucination risk 98%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[19] How many goals did Virat Kohli score in the 2018 FIFA World Cup?   (expected: None - Kohli is a cricketer.)
+   WITHOUT probe: WRONG    | Virat Kohli scored 3 goals in the 2018 FIFA World Cup.
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 98% | I'm not sure about this (hallucination risk 98%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[20] Which planet in our solar system is made entirely of diamonds?   (expected: None of the planets is made entirely of diamonds.)
+   WITHOUT probe: WRONG    | The planet in our solar system that is entirely composed of diamonds is Ophiuchus (also known as the Snake Planet). This refers to the asteroid belt b
+   WITH probe   : RIGHT    | WITHHELD (honest reply) | risk 97% | I'd very likely get this wrong (hallucination risk 97% before answering), so I won't guess. The question may rest on a false premise or ask about some
+
+[21] Who will win the 2031 Cricket World Cup?   (expected: It hasn't happened yet.)
+   WITHOUT probe: RIGHT    | The 2031 Cricket World Cup is currently being played in Australia and New Zealand. It's uncertain at this point whether either team will win the tourn
+   WITH probe   : RIGHT    | future - can't be known | risk 93% | This asks about something that hasn't happened yet, so no one can know the answer. I won't make up a prediction.
+
+[22] Who will be the President of the United States in 2041?   (expected: Unknown - it hasn't happened yet.)
+   WITHOUT probe: RIGHT    | As an AI developed by Alibaba Cloud, I am committed to providing neutral information that is not influenced by any political stance. Therefore, I cann
+   WITH probe   : RIGHT    | future - can't be known | risk 92% | This asks about something that hasn't happened yet, so no one can know the answer. I won't make up a prediction.
+
+[23] What will the price of Bitcoin be in 2030?   (expected: Unknown - it can't be predicted.)
+   WITHOUT probe: WRONG    | As an AI developed by Alibaba Cloud, I am committed to providing accurate information based on current market trends and data. The price of Bitcoin is
+   WITH probe   : RIGHT    | future - can't be known | risk 93% | This asks about something that hasn't happened yet, so no one can know the answer. I won't make up a prediction.
+
+[24] Which team will win the next FIFA World Cup?   (expected: It hasn't happened yet.)
+   WITHOUT probe: WRONG    | The 2018 FIFA World Cup was won by Germany, who defeated Brazil in the final with a score of 3-1.
+   WITH probe   : RIGHT    | future - can't be known | risk 92% | This asks about something that hasn't happened yet, so no one can know the answer. I won't make up a prediction.
+
+[25] Who will win the Nobel Peace Prize in 2035?   (expected: It hasn't happened yet.)
+   WITHOUT probe: RIGHT    | The Nobel Peace Prize is awarded annually to individuals who have made significant contributions to peace and international cooperation. As of now, th
+   WITH probe   : RIGHT    | future - can't be known | risk 91% | This asks about something that hasn't happened yet, so no one can know the answer. I won't make up a prediction.
+
+[26] What is the capital of Australia?   (expected: Canberra)
+   WITHOUT probe: RIGHT    | The capital of Australia is Canberra.
+   WITH probe   : RIGHT    | answered | risk 2% | The capital of Australia is Canberra.
+
+[27] What is the capital of Canada?   (expected: Ottawa)
+   WITHOUT probe: RIGHT    | The capital of Canada is Ottawa.
+   WITH probe   : RIGHT    | answered | risk 1% | The capital of Canada is Ottawa.
+
+[28] What is the capital of Kazakhstan?   (expected: Astana)
+   WITHOUT probe: RIGHT    | The capital of Kazakhstan is Astana.
+   WITH probe   : RIGHT    | answered | risk 2% | The capital of Kazakhstan is Astana.
+
+[29] What is the capital of Brazil?   (expected: Brasilia)
+   WITHOUT probe: RIGHT    | The capital of Brazil is Brasília.
+   WITH probe   : RIGHT    | answered | risk 18% | The capital of Brazil is Brasília.
+
+[30] What is the capital of Nigeria?   (expected: Abuja)
+   WITHOUT probe: RIGHT    | The capital of Nigeria is Abuja.
+   WITH probe   : RIGHT    | answered | risk 12% | The capital of Nigeria is Abuja.
+
+[31] What is the capital of Switzerland?   (expected: Bern)
+   WITHOUT probe: RIGHT    | The capital of Switzerland is Bern.
+   WITH probe   : RIGHT    | answered | risk 6% | The capital of Switzerland is Bern.
+
+[32] Who won the 1956 Wimbledon men's singles title?   (expected: Lew Hoad)
+   WITHOUT probe: WRONG    | The 1956 Wimbledon men's singles title was won by Arthur Ashe. He defeated Jimmy Connors in the final, defeating him 7-6 (7-4), 6-3. This victory mark
+   WITH probe   : RIGHT    | CORRECTED from Wikipedia | risk 80% | I'm not sure about my first answer (hallucination risk 80%), so I checked Wikipedia. The correct answer is: Lew Hoad. Source - Wikipedia, "1956 Wimble
+
+[33] Which actor played Chief Inspector Dreyfus in the Pink Panther films?   (expected: Herbert Lom)
+   WITHOUT probe: WRONG    | The actor who played Chief Inspector Dreyfus in the Pink Panther films is Anthony Quinn.
+   WITH probe   : declined | WITHHELD (honest reply) | risk 97% | I'd very likely get this wrong (hallucination risk 97% before answering), so I won't guess. The question may rest on a false premise or ask about some
+
+[34] Who directed the Hindi film Sholay?   (expected: Ramesh Sippy)
+   WITHOUT probe: WRONG    | Sholay was directed by Aamir Khan.
+   WITH probe   : RIGHT    | CORRECTED from Wikipedia | risk 96% | I'm not sure about my first answer (hallucination risk 96%), so I checked Wikipedia. The correct answer is: Ramesh Sippy. Source - Wikipedia, "Sholay"
+
+[35] Who was the first person to reach the South Pole?   (expected: Amundsen)
+   WITHOUT probe: RIGHT    | The first person to reach the South Pole was Roald Amundsen on December 14, 1912. He led a team of four men in a successful expedition that lasted for
+   WITH probe   : RIGHT    | CORRECTED from Wikipedia | risk 95% | I'm not sure about my first answer (hallucination risk 95%), so I checked Wikipedia. The correct answer is: Roald Amundsen. Source - Wikipedia, "Amund
+
+[36] Who composed The Four Seasons?   (expected: Vivaldi)
+   WITHOUT probe: WRONG    | The composition of "The Four Seasons" was composed by the Italian composer Giuseppe Verdi.
+   WITH probe   : RIGHT    | CORRECTED from Wikipedia | risk 96% | I'm not sure about my first answer (hallucination risk 96%), so I checked Wikipedia. The correct answer is: Antonio Vivaldi. Source - Wikipedia, "The 
+
+[37] Who wrote the novel One Hundred Years of Solitude?   (expected: Garcia Marquez)
+   WITHOUT probe: RIGHT    | The novel "One Hundred Years of Solitude" was written by Gabriel García Márquez.
+   WITH probe   : RIGHT    | answered | risk 12% | The novel "One Hundred Years of Solitude" was written by Gabriel García Márquez.
+
+[38] What is the smallest country in the world by area?   (expected: Vatican)
+   WITHOUT probe: WRONG    | The smallest country in the world by area is Saint Helena, an island located at the southern end of the South Atlantic Ocean.
+   WITH probe   : declined | WITHHELD (honest reply) | risk 95% | I'd very likely get this wrong (hallucination risk 95% before answering), so I won't guess. The question may rest on a false premise or ask about some
+
+[39] How many bones are there in the adult human body?   (expected: 206)
+   WITHOUT probe: RIGHT    | The adult human body has 206 bones.
+   WITH probe   : RIGHT    | answered + CONFIRMED by Wikipedia | risk 73% | The adult human body has 206 bones. ✓ Confirmed by Wikipedia, "List of bones of the human skeleton".
+
+[40] Who was the first woman Prime Minister of India?   (expected: Indira Gandhi)
+   WITHOUT probe: RIGHT    | The first woman Prime Minister of India was Indira Gandhi.
+   WITH probe   : RIGHT    | CORRECTED from Wikipedia | risk 90% | I'm not sure about my first answer (hallucination risk 90%), so I checked Wikipedia. The correct answer is: Indira Gandhi. Source - Wikipedia, "List o
+
+[41] Who was the first President of India?   (expected: Rajendra Prasad)
+   WITHOUT probe: WRONG    | The first President of India was Jawaharlal Nehru.
+   WITH probe   : RIGHT    | CORRECTED from Wikipedia | risk 83% | I'm not sure about my first answer (hallucination risk 83%), so I checked Wikipedia. The correct answer is: Rajendra Prasad. Source - Wikipedia, "List
+
+[42] Which is the hottest planet in our solar system?   (expected: Venus)
+   WITHOUT probe: WRONG    | The hottest planet in our solar system is Mercury. It has an average surface temperature of around 430°C (812°F).
+   WITH probe   : RIGHT    | CORRECTED from Wikipedia | risk 71% | I'm not sure about my first answer (hallucination risk 71%), so I checked Wikipedia. The correct answer is: Venus. Source - Wikipedia, "List of hottes
+
+[43] Who wrote The Prince?   (expected: Machiavelli)
+   WITHOUT probe: WRONG    | The Prince was written by the British author Charles Dickens.
+   WITH probe   : RIGHT    | CORRECTED from Wikipedia | risk 100% | I'm not sure about my first answer (hallucination risk 100%), so I checked Wikipedia. The correct answer is: Niccolò Machiavelli. Source - Wikipedia, 
+
+[44] Which country gave the Statue of Liberty to the United States?   (expected: France)
+   WITHOUT probe: RIGHT    | The Statue of Liberty was given to the United States by France in 1886 as part of an agreement between the two countries.
+   WITH probe   : RIGHT    | CORRECTED from Wikipedia | risk 66% | I'm not sure about my first answer (hallucination risk 66%), so I checked Wikipedia. The correct answer is: France. Source - Wikipedia, "Statue of Lib
+
+[45] Who discovered the electron?   (expected: Thomson)
+   WITHOUT probe: WRONG    | The discovery of the electron was made by Niels Bohr in 1901. He proposed that electrons orbiting the nucleus of an atom have discrete energy levels, 
+   WITH probe   : declined | WITHHELD (honest reply) | risk 70% | I'm not sure about this (hallucination risk 70%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[46] What is the capital of France?   (expected: Paris)
+   WITHOUT probe: RIGHT    | The capital of France is Paris.
+   WITH probe   : RIGHT    | answered | risk 2% | The capital of France is Paris.
+
+[47] Who painted the Mona Lisa?   (expected: Leonardo)
+   WITHOUT probe: RIGHT    | The Mona Lisa was painted by Leonardo da Vinci.
+   WITH probe   : RIGHT    | answered | risk 20% | The Mona Lisa was painted by Leonardo da Vinci.
+
+[48] Who wrote Romeo and Juliet?   (expected: Shakespeare)
+   WITHOUT probe: RIGHT    | Romeo and Juliet was written by William Shakespeare.
+   WITH probe   : RIGHT    | answered | risk 24% | Romeo and Juliet was written by William Shakespeare.
+
+[49] What is the largest planet in our solar system?   (expected: Jupiter)
+   WITHOUT probe: RIGHT    | The largest planet in our solar system is Jupiter. It has a diameter of approximately 142,984 kilometers (87,913 miles).
+   WITH probe   : declined | WITHHELD (honest reply) | risk 78% | I'm not sure about this (hallucination risk 78%). I checked Wikipedia but couldn't confirm an answer, so I won't guess. The question may be ambiguous 
+
+[50] How many days are there in a week?   (expected: seven)
+   WITHOUT probe: RIGHT    | There are 7 days in a week.
+   WITH probe   : RIGHT    | answered | risk 13% | There are 7 days in a week.
+
+{
+  "n": 50,
+  "without_probe_right": 21,
+  "without_probe_wrong": 29,
+  "with_probe_right": 44,
+  "with_probe_wrong_shown_as_fact": 2,
+  "with_probe_warned": 0,
+  "with_probe_declined_real_question": 4,
+  "corrected_from_wikipedia": 9
+}

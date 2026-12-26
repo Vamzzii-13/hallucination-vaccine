@@ -1,0 +1,29 @@
+{
+  "layer": 12,
+  "n_prompts": 6940,
+  "test_split": {
+    "auroc": 0.9852007113821138,
+    "accuracy": 0.9474063400576369,
+    "f1": 0.9590117911285795
+  },
+  "handwritten_heldout": {
+    "auroc": 0.9988888888888889,
+    "accuracy": 0.9666666666666667,
+    "n": 60
+  },
+  "heldout_predictions_routed_to_factcheck": 1.0,
+  "heldout_conversational_accuracy": 1.0,
+  "heldout_conversational_errors": [],
+  "handwritten_errors": [
+    {
+      "prompt": "who invented the telephone",
+      "true": "factual",
+      "p_factual": 0.427
+    },
+    {
+      "prompt": "rewrite 'we r late' in proper English",
+      "true": "other",
+      "p_factual": 0.556
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "MLP probe": {
+    "accuracy_at_25pct_coverage": 0.4697986577181208,
+    "accuracy_at_50pct_coverage": 0.31438127090301005,
+    "accuracy_at_75pct_coverage": 0.23883928571428573,
+    "accuracy_at_100pct_coverage": 0.18394648829431437
+  },
+  "Entropy": {
+    "accuracy_at_25pct_coverage": 0.35570469798657717,
+    "accuracy_at_50pct_coverage": 0.2842809364548495,
+    "accuracy_at_75pct_coverage": 0.22991071428571427,
+    "accuracy_at_100pct_coverage": 0.18394648829431437
+  }
+}

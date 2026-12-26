@@ -1,0 +1,36 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cuda",
+  "questions": 4500,
+  "records": 4500,
+  "seconds_this_run": 1469.7,
+  "per_source": {
+    "popqa": {
+      "n": 2500,
+      "abstained": 163,
+      "correct": 329,
+      "hallucinated": 2008,
+      "accuracy_on_answered": 0.1408,
+      "truncated": 271,
+      "mean_answer_tokens": 22.0
+    },
+    "webq": {
+      "n": 2000,
+      "abstained": 37,
+      "correct": 476,
+      "hallucinated": 1487,
+      "accuracy_on_answered": 0.2425,
+      "truncated": 561,
+      "mean_answer_tokens": 34.3
+    },
+    "all": {
+      "n": 4500,
+      "abstained": 200,
+      "correct": 805,
+      "hallucinated": 3495,
+      "accuracy_on_answered": 0.1872,
+      "truncated": 832,
+      "mean_answer_tokens": 27.4
+    }
+  }
+}

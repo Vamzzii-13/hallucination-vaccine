@@ -1,129 +1,176 @@
-# 🛡️ Hallucination-Vaccine Chatbot
+# 🛡️ Hallucination Vaccine
 
-**An LLM chatbot that knows when it doesn't know.**
+**A small chatbot that checks its own answers.** It reads the language model's internal signals to estimate how likely
+each answer is to be a hallucination. Risky answers are checked against Wikipedia, then confirmed, corrected or withheld.
 
-A conversational AI wrapped around **Qwen2.5-0.5B-Instruct** that scores every response for hallucination risk in real time — and **abstains** rather than making things up when it's uncertain.
+The language model is **Qwen2.5-0.5B-Instruct**, kept frozen. Everything runs locally on a 4 GB laptop GPU; only the
+Wikipedia check goes online, and it can be turned off.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.5-orange?logo=pytorch&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-2.11%20CUDA-orange?logo=pytorch&logoColor=white)
 ![Transformers](https://img.shields.io/badge/🤗%20Transformers-5.x-yellow)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
----
+![The same questions answered without and with the probe](docs/images/before_after.png)
 
-## ✨ Features
+## What we did
 
-- 🧠 **Two-layer risk detection** — a trained hallucination probe (if available) combined with per-token **entropy scoring** as a secondary guard
-- 🚦 **Live risk indicator** on every response, with latency reported in milliseconds
-- 🙅 **Abstention** — when risk is high, the bot refuses to answer instead of confabulating
-- 🔁 **Graceful fallback** — works out of the box with entropy-only scoring; upgrades automatically when a probe checkpoint is present
-- 💬 **Honest system prompt** — the model is instructed to admit uncertainty rather than guess
+Small language models state wrong answers as confidently as right ones. This project adds a safety layer around the
+model without retraining it:
 
-## 🚦 Risk Indicators
+1. **Collected data.** Qwen answered questions from TriviaQA, Natural Questions, SciQ, PopQA, WebQuestions and a set of
+   441 trap questions with false premises. That gave 13,633 answers, each labelled correct or hallucinated.
+2. **Trained three small probes** on the model's hidden states: a question router, a pre-generation probe and the main
+   answer probe. The language model itself was never changed.
+3. **Calibrated the risk score**, so that a predicted risk of 80% means roughly 80% of such answers are wrong.
+4. **Added verification.** Risky answers are checked with Wikipedia search, a RoBERTa reader and a DeBERTa fact verifier.
+5. **Evaluated it** with 5 random splits, simple baselines, ablations, cross-dataset tests and a 50-question set.
 
-| Indicator | Meaning |
-|-----------|---------|
-| 🟢 Low | Model is confident — safe to trust |
-| 🟡 Medium | Some uncertainty — worth a quick check |
-| 🔴 High | Likely hallucination — verify before using |
-| 🚫 Abstained | Too uncertain — the bot refused to answer |
+## Architecture
 
-## 🚀 Quick Start
+![System architecture](docs/images/architecture.png)
 
-```bash
-# 1. Create a virtual environment
-python3.11 -m venv .env
-source .env/bin/activate
+Printable versions: [colour PDF](HV_System_Architecture.pdf) · [black-and-white PDF](HV_System_Architecture_BW.pdf)
 
-# 2. Install dependencies
-pip install torch transformers accelerate
+| Component | Model | Role |
+|---|---|---|
+| Language model | Qwen2.5-0.5B-Instruct (frozen) | Answers the question and supplies the hidden states |
+| Question router | Linear probe, layer 12 (trained here) | Separates factual questions from chat |
+| Pre-generation probe | MLP on the last prompt token (trained here) | Spots likely failures before answering |
+| Answer probe | MLP 2688 → 512 → 128 → 1, layers 12/16/20 (trained here) | Gives the hallucination risk |
+| Reader | `deepset/roberta-base-squad2` (pretrained) | Finds candidate answers in Wikipedia articles |
+| Fact verifier | `cross-encoder/nli-deberta-v3-base` (pretrained) | Checks that an article supports the answer |
 
-# 3. Run the chatbot
-python model.py
+What happens to an answer depends on its risk:
+
+| Risk | What the chatbot does |
+|---|---|
+| Below 35% | Shows the answer |
+| 35% or higher | Checks Wikipedia, then confirms the answer, corrects it, or says "I'm not sure" |
+| Offline, 60% or higher | Shows the answer with a "may be wrong" warning |
+| Offline, above the calibrated threshold (85%) | Withholds the answer |
+
+Questions about future events get an honest "no one can know yet" reply, and no guess is generated.
+
+## Results
+
+![Evaluation plots](docs/images/evaluation.png)
+
+**Final probe, held-out test data**
+
+| Measure | Result |
+|---|---|
+| Answer-probe AUROC (5 splits) | **0.824 ± 0.010**, against 0.692 for entropy and 0.696 for perplexity |
+| Deployed probe AUROC (1 split) | 0.837 |
+| Calibration error (5 splits) | 0.158 → **0.022** after Platt scaling |
+| Accuracy of shown answers, probe only | 23.1% → **37.8%** |
+| Cost of that gain | 44.3% of all answers refused, including 8.7% of the correct ones |
+| Answer-probe time | 1.6 ms (median) |
+
+**50 tricky questions, full system with Wikipedia** ([all answers](Tricky_50_Questions.pdf))
+
+| Question type | Plain model handled correctly | With the full system |
+|---|---|---|
+| False premise (20) | 2 | 18 |
+| Future event (5) | 3 | 5 |
+| Commonly confused facts (20) | 11 | 17 |
+| Easy facts (5) | 5 | 4 |
+| **Total (50)** | **21** | **44** |
+
+For false-premise and future questions, declining to answer counts as correct. None of these questions were used to train
+the probes, but we did use this set over several rounds to find and fix problems in the correction step. Treat it as a
+development set: the score is likely higher than it would be on new questions.
+
+**Compared with the first version**
+
+<!-- RESULTS_TABLE -->
+| | v1 baseline (0.5B) | v2 Qwen2.5-0.5B |
+|---|---|---|
+| Data | 3,985 TriviaQA, short answers | 13,633 answers: TriviaQA, NQ, SciQ, PopQA, WebQuestions + 441 hallucination traps |
+| Answer-probe AUROC | 0.822 (1 split) | 0.824 ± 0.010 |
+| Entropy AUROC | 0.721 | 0.692 ± 0.016 |
+| Pre-generation probe AUROC | – | 0.803 ± 0.002 |
+| Probe cost per answer | 150–240 ms (second forward pass) | 2.53 ms (no extra pass) |
+| Question router (hand-written test) | – | 96.7% |
+| Accuracy of shown answers: plain LLM → probe + refuse | – | 25.2% → **37.6%** |
+| Wrong answers shown (of 250): plain → refuse → Wikipedia | – | 187 → **103** → 139 |
+| Trap questions (false premise / fake entity): invented answers shown AS FACT | – | plain 27/32 → **probe 4/32** |
+
+*The rows on probe cost, shown-answer accuracy, wrong answers shown and trap questions come from the end-to-end tests, which were run on the previous probe checkpoint (before PopQA and WebQuestions were added, τ = 0.854). The AUROC rows are from the final training run.*
+
+<!-- /RESULTS_TABLE -->
+
+Full tables: [`hallucination_vaccine/results/RESULTS.md`](hallucination_vaccine/results/RESULTS.md)
+
+## Quick start (Windows, NVIDIA GPU)
+
+```powershell
+git clone https://github.com/Vamzzii-13/hallucination-vaccine.git
+cd hallucination-vaccine
+python -m venv .env
+.\.env\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+.\.env\Scripts\python -m pip install transformers accelerate datasets pyyaml scikit-learn matplotlib tqdm
+$env:PYTHONIOENCODING="utf-8"
+.\.env\Scripts\python model.py
 ```
 
-Then just chat:
+The trained probes are included. The language model, reader and verifier are downloaded from Hugging Face on first run.
 
-```
-You: Who wrote the novel "1984"?
-🟢 [Hallucination Risk: 12.4% | Probe: 0.8ms]
-Bot: "1984" was written by George Orwell, published in 1949.
+Set these in the same PowerShell window before starting:
 
-You: What did Einstein win the 1921 Nobel Prize for?
-🟢 [Hallucination Risk: 8.1%]
-Bot: Einstein won the 1921 Nobel Prize in Physics for his discovery of the law of the photoelectric effect.
+| Setting | Effect |
+|---|---|
+| `$env:HV_MODE="before"` | Plain model, no probes |
+| `$env:HV_MODE="after"` | Probes with the calibrated threshold (default) |
+| `$env:HV_MODE="strict"` | Stricter threshold (0.70) |
+| `$env:HV_RETRIEVAL="0"` | Stay offline. By default, risky questions are sent to en.wikipedia.org |
 
-You: What are the exact GPS coordinates of the lost city of Atlantis?
-🚫 [Hallucination Risk: 87.3% — ABSTAINED]
-Bot: I'm not confident enough to answer this accurately. Please verify with a reliable source.
-```
+`python compare.py` answers the same questions in all three modes, side by side.
 
-Type `exit`, `quit`, or `q` to stop.
+## Training the probes yourself
 
-## 🔬 How It Works
-
-```
-User prompt
-    │
-    ▼
-Qwen2.5-0.5B-Instruct ──► candidate response
-    │
-    ├─► Hallucination Probe (trained classifier on hidden activations)
-    │       └─► hallucination probability p
-    │
-    └─► Mean per-token entropy of the response
-            └─► uncertainty in nats
-    │
-    ▼
-Risk policy
-    ├─ p ≥ 0.65  or entropy ≥ 4.0 → 🚫 ABSTAIN
-    ├─ p ≥ 0.50  or entropy ≥ 3.0 → 🔴 HIGH RISK (show with warning)
-    ├─ p ≥ 0.35  or entropy ≥ 2.0 → 🟡 MEDIUM
-    └─ otherwise                  → 🟢 LOW
+```powershell
+cd hallucination_vaccine
+..\.env\Scripts\python scripts/run_pipeline.py   # extraction, training and evaluation; resumable
+..\.env\Scripts\python scripts/make_report.py    # writes results/RESULTS.md
+..\.env\Scripts\python scripts/self_test.py      # 12 checks of the deployed system
 ```
 
-The probe mode activates automatically when `hallucination_vaccine/checkpoints/best_probe.pt` exists. Without it, the bot runs purely on entropy scoring — no extra setup required.
+Use a well-cooled machine: the full pipeline keeps the GPU busy for hours.
 
-### Entropy scoring
-
-For each token the model generates, we compute the Shannon entropy of its predicted distribution:
-
-$$H = -\sum_{v} p_v \log p_v$$
-
-A confident model concentrates probability on few tokens (low entropy). A model that is **making things up** spreads probability across many plausible-sounding tokens (high entropy). The mean over the response gives a robust uncertainty signal.
-
-## ⚙️ Configuration
-
-Key thresholds in `model.py`:
-
-| Constant | Default | Purpose |
-|----------|---------|---------|
-| `ABSTAIN_THRESHOLD` | 0.65 | Probe score at which to refuse answering |
-| `HIGH_RISK_THRESHOLD` | 0.50 | Probe score at which to warn |
-| `ENTROPY_ABSTAIN` | 4.0 nats | Entropy at which to refuse |
-| `ENTROPY_HIGH` | 3.0 nats | Entropy warning level |
-| `ENTROPY_MED` | 2.0 nats | Entropy medium-risk level |
-
-## 📁 Project Structure
+## Project structure
 
 ```
-hallucination/
-├── model.py      # Chatbot: probe-gated generation + entropy fallback
-├── .gitignore    # Excludes venv, caches, and build artifacts
-└── README.md     # You are here
+├── model.py                  the chatbot
+├── compare.py                before / after / strict comparison
+├── docs/images/              images used in this README
+└── hallucination_vaccine/
+    ├── configs/              model, data and training settings
+    ├── src/                  probes, inference, retrieval, reader, verifier, data loaders
+    ├── scripts/              training pipeline, evaluation and tests
+    ├── checkpoints/          trained probes
+    ├── data/                 labelled answers (activations are not included)
+    └── results/              metrics, plots and reports
 ```
 
-## 🗺️ Roadmap
+## Limitations
 
-- [ ] Include the full `hallucination_vaccine` training pipeline (activation extraction, probe training, evaluation)
-- [ ] Support for larger backbones (Mistral-7B config already scaffolded)
-- [ ] Streaming responses with live risk meter
-- [ ] Web UI
+- The probe misses some hallucinations: at the deployed threshold it catches 55% of them on its own.
+- It sometimes withholds correct answers. In the 50-question test it declined to name Jupiter as the largest planet.
+- It does not help equally everywhere. On SciQ it is no better than entropy (AUROC 0.605 against 0.613).
+- In the earlier 250-question test, an older Wikipedia fallback raised the number of correct answers but also showed more
+  wrong ones than refusing did (139 against 103). That test has not been repeated with the current verifier.
+- Labels come from matching known answers, so a correct paraphrase can be counted as a hallucination.
+- The probes work only with this language model. Another model needs its own probes.
 
-## 📜 License
+## Credits
 
-MIT — use it, break it, improve it.
+Built on the original chatbot by [DAVID4977](https://github.com/DAVID4977/hallucination). The training pipeline, probes,
+Wikipedia verification and evaluation were added here.
 
----
+Uses Qwen2.5, RoBERTa (deepset), DeBERTa (cross-encoder) and the TriviaQA, Natural Questions, SciQ, PopQA and
+WebQuestions datasets, each under its own licence.
 
-> *"The first principle is that you must not fool yourself — and you are the easiest person to fool."* — Richard Feynman
+## License
+
+MIT

@@ -1,0 +1,41 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Router set: 5295 prompts (3300 factual / 1995 other)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   9%|▉         | 27/290 [00:00<00:01, 254.66it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1479.37it/s]
+D:\hallucination\hallucination_vaccine\scripts\train_router.py:45: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pw = torch.tensor((1 - ytr.mean()) / ytr.mean(), device=device)
+{
+  "layer": 12,
+  "n_prompts": 5295,
+  "test_split": {
+    "auroc": 0.9867243867243868,
+    "accuracy": 0.9423984891406988,
+    "f1": 0.9536121673003802
+  },
+  "handwritten_heldout": {
+    "auroc": 1.0,
+    "accuracy": 1.0,
+    "n": 60
+  },
+  "handwritten_errors": []
+}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Router set: 5447 prompts (3452 factual / 1995 other)
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 64/290 [00:00<00:00, 570.18it/s]Loading weights:  42%|████▏     | 122/290 [00:00<00:00, 444.72it/s]Loading weights:  58%|█████▊    | 168/290 [00:00<00:00, 402.69it/s]Loading weights:  73%|███████▎  | 211/290 [00:00<00:00, 380.45it/s]Loading weights:  94%|█████████▍| 274/290 [00:00<00:00, 450.99it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 458.50it/s]
+D:\hallucination\hallucination_vaccine\scripts\train_router.py:45: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  pw = torch.tensor((1 - ytr.mean()) / ytr.mean(), device=device)
+{
+  "layer": 12,
+  "n_prompts": 5447,
+  "test_split": {
+    "auroc": 0.9864494811558563,
+    "accuracy": 0.9412844036697248,
+    "f1": 0.9530791788856305
+  },
+  "handwritten_heldout": {
+    "auroc": 1.0,
+    "accuracy": 1.0,
+    "n": 60
+  },
+  "heldout_predictions_routed_to_factcheck": 1.0,
+  "handwritten_errors": []
+}

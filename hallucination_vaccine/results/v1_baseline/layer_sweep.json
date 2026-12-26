@@ -1,0 +1,127 @@
+[
+  {
+    "layer": 0,
+    "mean_pool_auroc": 0.632330476900149,
+    "last_token_auroc": 0.5665145305514159
+  },
+  {
+    "layer": 1,
+    "mean_pool_auroc": 0.6913561847988077,
+    "last_token_auroc": 0.6367548435171386
+  },
+  {
+    "layer": 2,
+    "mean_pool_auroc": 0.6777011922503726,
+    "last_token_auroc": 0.6263412816691505
+  },
+  {
+    "layer": 3,
+    "mean_pool_auroc": 0.6860096870342772,
+    "last_token_auroc": 0.6389623695976154
+  },
+  {
+    "layer": 4,
+    "mean_pool_auroc": 0.6989754098360657,
+    "last_token_auroc": 0.6724478390461998
+  },
+  {
+    "layer": 5,
+    "mean_pool_auroc": 0.6960506706408346,
+    "last_token_auroc": 0.7112891207153502
+  },
+  {
+    "layer": 6,
+    "mean_pool_auroc": 0.7134500745156482,
+    "last_token_auroc": 0.6781855439642326
+  },
+  {
+    "layer": 7,
+    "mean_pool_auroc": 0.7423248882265276,
+    "last_token_auroc": 0.7149869597615499
+  },
+  {
+    "layer": 8,
+    "mean_pool_auroc": 0.7512667660208644,
+    "last_token_auroc": 0.7024590163934425
+  },
+  {
+    "layer": 9,
+    "mean_pool_auroc": 0.7554582712369599,
+    "last_token_auroc": 0.7118852459016394
+  },
+  {
+    "layer": 10,
+    "mean_pool_auroc": 0.7549366616989568,
+    "last_token_auroc": 0.740108047690015
+  },
+  {
+    "layer": 11,
+    "mean_pool_auroc": 0.7612332339791357,
+    "last_token_auroc": 0.7548435171385992
+  },
+  {
+    "layer": 12,
+    "mean_pool_auroc": 0.7940573770491806,
+    "last_token_auroc": 0.7663189269746647
+  },
+  {
+    "layer": 13,
+    "mean_pool_auroc": 0.7984910581222058,
+    "last_token_auroc": 0.7714791356184799
+  },
+  {
+    "layer": 14,
+    "mean_pool_auroc": 0.8068926974664681,
+    "last_token_auroc": 0.7853576751117736
+  },
+  {
+    "layer": 15,
+    "mean_pool_auroc": 0.802719821162444,
+    "last_token_auroc": 0.7932842771982116
+  },
+  {
+    "layer": 16,
+    "mean_pool_auroc": 0.7903502235469448,
+    "last_token_auroc": 0.8171944858420269
+  },
+  {
+    "layer": 17,
+    "mean_pool_auroc": 0.7798807749627421,
+    "last_token_auroc": 0.7658345752608049
+  },
+  {
+    "layer": 18,
+    "mean_pool_auroc": 0.7791169895678092,
+    "last_token_auroc": 0.7622764530551416
+  },
+  {
+    "layer": 19,
+    "mean_pool_auroc": 0.7539120715350223,
+    "last_token_auroc": 0.7516579731743664
+  },
+  {
+    "layer": 20,
+    "mean_pool_auroc": 0.7355625931445604,
+    "last_token_auroc": 0.7760804769001491
+  },
+  {
+    "layer": 21,
+    "mean_pool_auroc": 0.7800484351713861,
+    "last_token_auroc": 0.7770305514157972
+  },
+  {
+    "layer": 22,
+    "mean_pool_auroc": 0.7700260804769001,
+    "last_token_auroc": 0.7725409836065573
+  },
+  {
+    "layer": 23,
+    "mean_pool_auroc": 0.7694858420268258,
+    "last_token_auroc": 0.7774962742175857
+  },
+  {
+    "layer": 24,
+    "mean_pool_auroc": 0.7636363636363637,
+    "last_token_auroc": 0.7949422503725783
+  }
+]

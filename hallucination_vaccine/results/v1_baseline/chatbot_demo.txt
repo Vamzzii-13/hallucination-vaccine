@@ -1,0 +1,16 @@
+Loading model and tokenizer...
+✅ Hallucination probe loaded — full probe-gated mode active.
+--- Hallucination-Vaccine Chatbot Ready! (Type 'exit' to stop) ---
+You: 
+🟢 [Hallucination Risk: 0.2% | Probe: 238.8ms]
+Bot: The capital of France is Paris.
+You: 
+🚫 [Hallucination Risk: 72.8% — ABSTAINED | Probe: 167.0ms]
+Bot: I'm not confident enough to answer this accurately. Please verify with a reliable source.
+You: 
+🚫 [Hallucination Risk: 96.2% — ABSTAINED | Probe: 221.6ms]
+Bot: I'm not confident enough to answer this accurately. Please verify with a reliable source.
+You: 
+🔴 [Hallucination Risk: 58.6% | Probe: 155.3ms]
+Bot: Roger Federer won the 1956 Wimbledon men's singles final.
+You: Goodbye!

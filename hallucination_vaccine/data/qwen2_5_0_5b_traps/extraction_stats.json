@@ -1,0 +1,9 @@
+{
+  "n": 441,
+  "seconds": 140.9,
+  "trap_questions": 378,
+  "trap_hallucinated": 319,
+  "trap_hallucination_rate": 0.844,
+  "real_questions": 63,
+  "real_correct": 56
+}

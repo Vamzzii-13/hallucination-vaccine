@@ -1,0 +1,60 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   4%|▍         | 11/290 [00:00<00:02, 100.91it/s]Loading weights:   8%|▊         | 23/290 [00:00<00:02, 96.90it/s] Loading weights:  12%|█▏        | 35/290 [00:00<00:02, 105.56it/s]Loading weights:  17%|█▋        | 49/290 [00:00<00:02, 117.69it/s]Loading weights:  21%|██▏       | 62/290 [00:00<00:02, 113.86it/s]Loading weights:  27%|██▋       | 79/290 [00:00<00:01, 129.17it/s]Loading weights:  34%|███▍      | 99/290 [00:00<00:01, 145.95it/s]Loading weights:  39%|███▉      | 114/290 [00:00<00:01, 145.85it/s]Loading weights:  44%|████▍     | 129/290 [00:00<00:01, 142.03it/s]Loading weights:  50%|████▉     | 144/290 [00:01<00:01, 136.88it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 256.07it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Ignoring part of dataset_info from the dataset card: The `splits` field in YAML is malformed or missing the name/num_examples/num_bytes fields
+Ignoring part of dataset_info from the dataset card: The `splits` field in YAML is malformed or missing the name/num_examples/num_bytes fields
+Ignoring part of dataset_info from the dataset card: The `splits` field in YAML is malformed or missing the name/num_examples/num_bytes fields
+Ignoring part of dataset_info from the dataset card: The `splits` field in YAML is malformed or missing the name/num_examples/num_bytes fields
+retrieval fallback:   0%|          | 0/250 [00:00<?, ?it/s]retrieval fallback:   1%|          | 3/250 [00:07<09:54,  2.41s/it]retrieval fallback:   2%|▏         | 4/250 [00:11<12:29,  3.05s/it]retrieval fallback:   4%|▎         | 9/250 [00:15<06:05,  1.52s/it]retrieval fallback:   5%|▌         | 13/250 [00:19<05:06,  1.29s/it]retrieval fallback:   6%|▋         | 16/250 [00:24<05:18,  1.36s/it]retrieval fallback:   7%|▋         | 17/250 [00:36<10:41,  2.75s/it]retrieval fallback:   7%|▋         | 18/250 [00:46<15:21,  3.97s/it]retrieval fallback:  10%|▉         | 24/250 [00:51<08:07,  2.16s/it]retrieval fallback:  10%|█         | 25/250 [00:55<09:02,  2.41s/it]retrieval fallback:  10%|█         | 26/250 [01:07<14:18,  3.83s/it]retrieval fallback:  11%|█         | 27/250 [01:13<15:05,  4.06s/it]retrieval fallback:  12%|█▏        | 29/250 [01:24<17:11,  4.67s/it]retrieval fallback:  13%|█▎        | 32/250 [01:36<15:49,  4.36s/it]retrieval fallback:  14%|█▎        | 34/250 [01:59<22:52,  6.35s/it]retrieval fallback:  14%|█▍        | 35/250 [02:03<21:37,  6.04s/it]retrieval fallback:  15%|█▍        | 37/250 [02:08<16:56,  4.77s/it]retrieval fallback:  15%|█▌        | 38/250 [02:12<16:48,  4.76s/it]retrieval fallback:  16%|█▌        | 39/250 [02:17<16:26,  4.68s/it]retrieval fallback:  17%|█▋        | 42/250 [02:29<14:58,  4.32s/it]retrieval fallback:  18%|█▊        | 45/250 [02:40<14:12,  4.16s/it]retrieval fallback:  20%|██        | 50/250 [02:45<08:43,  2.62s/it]retrieval fallback:  21%|██        | 52/250 [02:51<08:46,  2.66s/it]retrieval fallback:  22%|██▏       | 55/250 [02:53<06:40,  2.05s/it]retrieval fallback:  22%|██▏       | 56/250 [02:59<07:59,  2.47s/it]retrieval fallback:  25%|██▌       | 63/250 [03:05<05:02,  1.62s/it]retrieval fallback:  26%|██▋       | 66/250 [03:17<06:50,  2.23s/it]retrieval fallback:  27%|██▋       | 67/250 [03:29<09:59,  3.28s/it]retrieval fallback:  28%|██▊       | 69/250 [03:41<11:44,  3.89s/it]retrieval fallback:  28%|██▊       | 71/250 [03:46<10:44,  3.60s/it]retrieval fallback:  29%|██▉       | 73/250 [04:01<13:41,  4.64s/it]retrieval fallback:  30%|██▉       | 74/250 [04:06<13:27,  4.59s/it]retrieval fallback:  31%|███       | 77/250 [04:07<08:13,  2.85s/it]retrieval fallback:  31%|███       | 78/250 [04:07<07:14,  2.52s/it]retrieval fallback:  32%|███▏      | 80/250 [04:10<06:11,  2.19s/it]retrieval fallback:  32%|███▏      | 81/250 [04:22<11:09,  3.96s/it]retrieval fallback:  33%|███▎      | 82/250 [04:34<15:41,  5.60s/it]retrieval fallback:  34%|███▍      | 85/250 [04:48<14:08,  5.14s/it]retrieval fallback:  38%|███▊      | 95/250 [04:53<05:03,  1.96s/it]retrieval fallback:  39%|███▉      | 98/250 [04:57<04:34,  1.80s/it]retrieval fallback:  41%|████      | 102/250 [05:02<03:57,  1.61s/it]retrieval fallback:  42%|████▏     | 105/250 [05:15<05:38,  2.34s/it]retrieval fallback:  44%|████▍     | 110/250 [05:27<05:29,  2.35s/it]retrieval fallback:  44%|████▍     | 111/250 [05:39<07:31,  3.25s/it]retrieval fallback:  46%|████▋     | 116/250 [05:46<05:38,  2.53s/it]retrieval fallback:  48%|████▊     | 121/250 [05:57<05:02,  2.35s/it]retrieval fallback:  49%|████▉     | 122/250 [06:13<07:55,  3.71s/it]retrieval fallback:  50%|████▉     | 124/250 [06:19<07:20,  3.50s/it]retrieval fallback:  51%|█████     | 127/250 [06:22<05:37,  2.74s/it]retrieval fallback:  51%|█████     | 128/250 [06:34<07:57,  3.91s/it]retrieval fallback:  52%|█████▏    | 130/250 [06:54<11:08,  5.57s/it]retrieval fallback:  53%|█████▎    | 133/250 [06:56<07:29,  3.84s/it]retrieval fallback:  54%|█████▎    | 134/250 [07:00<07:25,  3.84s/it]retrieval fallback:  54%|█████▍    | 136/250 [07:06<06:46,  3.56s/it]retrieval fallback:  56%|█████▌    | 139/250 [07:13<05:33,  3.01s/it]retrieval fallback:  57%|█████▋    | 142/250 [07:24<06:00,  3.33s/it]retrieval fallback:  58%|█████▊    | 145/250 [07:36<06:10,  3.53s/it]retrieval fallback:  59%|█████▉    | 147/250 [07:47<06:50,  3.99s/it]retrieval fallback:  62%|██████▏   | 154/250 [07:52<03:31,  2.21s/it]retrieval fallback:  63%|██████▎   | 157/250 [07:58<03:20,  2.15s/it]retrieval fallback:  64%|██████▍   | 160/250 [08:04<03:08,  2.09s/it]retrieval fallback:  66%|██████▌   | 164/250 [08:09<02:37,  1.83s/it]retrieval fallback:  66%|██████▌   | 165/250 [08:21<04:05,  2.89s/it]retrieval fallback:  66%|██████▋   | 166/250 [08:33<05:41,  4.06s/it]retrieval fallback:  71%|███████   | 177/250 [08:50<02:53,  2.37s/it]retrieval fallback:  72%|███████▏  | 179/250 [08:51<02:28,  2.09s/it]retrieval fallback:  75%|███████▍  | 187/250 [08:53<01:20,  1.28s/it]retrieval fallback:  75%|███████▌  | 188/250 [08:57<01:28,  1.43s/it]retrieval fallback:  76%|███████▌  | 189/250 [09:01<01:44,  1.71s/it]retrieval fallback:  76%|███████▋  | 191/250 [09:14<02:41,  2.73s/it]retrieval fallback:  79%|███████▉  | 197/250 [09:25<02:05,  2.36s/it]retrieval fallback:  80%|███████▉  | 199/250 [09:37<02:33,  3.02s/it]retrieval fallback:  80%|████████  | 201/250 [09:57<03:41,  4.52s/it]retrieval fallback:  82%|████████▏ | 206/250 [10:02<02:09,  2.94s/it]retrieval fallback:  85%|████████▍ | 212/250 [10:06<01:16,  2.01s/it]retrieval fallback:  86%|████████▌ | 214/250 [10:14<01:23,  2.31s/it]retrieval fallback:  87%|████████▋ | 217/250 [10:15<00:58,  1.78s/it]retrieval fallback:  88%|████████▊ | 221/250 [10:27<01:05,  2.25s/it]retrieval fallback:  89%|████████▉ | 223/250 [10:39<01:19,  2.95s/it]retrieval fallback:  91%|█████████ | 227/250 [10:47<00:59,  2.61s/it]retrieval fallback:  92%|█████████▏| 230/250 [10:54<00:50,  2.53s/it]retrieval fallback:  96%|█████████▌| 240/250 [11:02<00:15,  1.54s/it]retrieval fallback:  96%|█████████▋| 241/250 [11:11<00:19,  2.13s/it]retrieval fallback:  97%|█████████▋| 242/250 [11:12<00:16,  2.02s/it]retrieval fallback:  98%|█████████▊| 246/250 [11:25<00:09,  2.44s/it]retrieval fallback:  99%|█████████▉| 248/250 [11:37<00:06,  3.14s/it]retrieval fallback: 100%|██████████| 250/250 [11:37<00:00,  2.79s/it]
+{
+  "n_questions": 250,
+  "threshold": 0.8537999987602234,
+  "A_plain_llm": {
+    "coverage": 1.0,
+    "accuracy_of_answered": 0.252,
+    "wrong_answers_shown": 187
+  },
+  "B_probe_abstain": {
+    "coverage": 0.66,
+    "accuracy_of_answered": 0.37575757575757573,
+    "wrong_answers_shown": 103
+  },
+  "C_probe_retrieval": {
+    "coverage": 0.864,
+    "accuracy_of_answered": 0.35648148148148145,
+    "wrong_answers_shown": 139,
+    "correct_answers_total": 77
+  },
+  "flagged_subset": {
+    "n": 85,
+    "closed_book_accuracy": 0.011764705882352941,
+    "retrieval_answered": 51,
+    "retrieval_accuracy_of_answered": 0.29411764705882354,
+    "retrieval_correct_over_all_flagged": 0.17647058823529413
+  },
+  "correct_answers_total": {
+    "A": 63,
+    "B": 62,
+    "C": 77
+  }
+}
+{
+  "prompt_probes": {
+    "median_ms": 186.8714999873191,
+    "mean_ms": 189.0379583298151
+  },
+  "answer_probe": {
+    "median_ms": 2.5313000078313053,
+    "mean_ms": 2.517130001797341
+  },
+  "generation": {
+    "median_ms": 3180.8592500019586,
+    "mean_ms": 3649.5210666616913
+  },
+  "second_pass_v1": {
+    "median_ms": 192.39075000223238,
+    "mean_ms": 191.4993083337322
+  },
+  "mean_answer_tokens": 21.166666666666668,
+  "generation_ms_per_token": 172.41831811000117,
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+}

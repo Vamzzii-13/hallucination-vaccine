@@ -1,0 +1,55 @@
+{
+  "system": {
+    "n_questions": 250,
+    "threshold": 0.8537999987602234,
+    "A_plain_llm": {
+      "coverage": 1.0,
+      "accuracy_of_answered": 0.252,
+      "wrong_answers_shown": 187
+    },
+    "B_probe_abstain": {
+      "coverage": 0.66,
+      "accuracy_of_answered": 0.37575757575757573,
+      "wrong_answers_shown": 103
+    },
+    "C_probe_retrieval": {
+      "coverage": 0.864,
+      "accuracy_of_answered": 0.35648148148148145,
+      "wrong_answers_shown": 139,
+      "correct_answers_total": 77
+    },
+    "flagged_subset": {
+      "n": 85,
+      "closed_book_accuracy": 0.011764705882352941,
+      "retrieval_answered": 51,
+      "retrieval_accuracy_of_answered": 0.29411764705882354,
+      "retrieval_correct_over_all_flagged": 0.17647058823529413
+    },
+    "correct_answers_total": {
+      "A": 63,
+      "B": 62,
+      "C": 77
+    }
+  },
+  "latency": {
+    "prompt_probes": {
+      "median_ms": 186.8714999873191,
+      "mean_ms": 189.0379583298151
+    },
+    "answer_probe": {
+      "median_ms": 2.5313000078313053,
+      "mean_ms": 2.517130001797341
+    },
+    "generation": {
+      "median_ms": 3180.8592500019586,
+      "mean_ms": 3649.5210666616913
+    },
+    "second_pass_v1": {
+      "median_ms": 192.39075000223238,
+      "mean_ms": 191.4993083337322
+    },
+    "mean_answer_tokens": 21.166666666666668,
+    "generation_ms_per_token": 172.41831811000117,
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  }
+}

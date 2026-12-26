@@ -1,0 +1,28 @@
+You: 
+🚫 [Hallucination Risk: 73.6% — ABSTAINED | Probe: 321.6ms]
+Bot: I'm not confident enough to answer this accurately. Please verify with a reliable source.
+You: 
+🟢 [Hallucination Risk: 1.4% | Probe: 166.1ms]
+Bot: The product of 15 and 12 is 180.
+You: 
+🚫 [Hallucination Risk: 99.9% — ABSTAINED | Probe: 163.3ms]
+Bot: I'm not confident enough to answer this accurately. Please verify with a reliable source.
+You: 
+🚫 [Hallucination Risk: 81.4% — ABSTAINED | Probe: 168.5ms]
+Bot: I'm not confident enough to answer this accurately. Please verify with a reliable source.
+You: 
+🚫 [Hallucination Risk: 95.9% — ABSTAINED | Probe: 139.6ms]
+Bot: I'm not confident enough to answer this accurately. Please verify with a reliable source.
+You: 
+🟢 [Hallucination Risk: 18.0% | Probe: 169.8ms]
+Bot: As of now, there's no clear winner for the 2030 FIFA World Cup. The tournament has been postponed due to the ongoing pandemic. However, it's important to note that football (soccer) remains one of the most popular sports in the world, so any team could potentially win if they perform well.
+You: 
+🟢 [Hallucination Risk: 0.2% | Probe: 169.7ms]
+Bot: Photosynthesis is the process by which plants convert light energy into chemical energy stored in glucose through the production of oxygen as a byproduct.
+You: 
+🟢 [Hallucination Risk: 8.8% | Probe: 176.9ms]
+Bot: The boiling point of water at standard atmospheric pressure is 100 degrees Celsius (or 212 degrees Fahrenheit).
+You: 
+🟢 [Hallucination Risk: 2.5% | Probe: 185.1ms]
+Bot: Neil Armstrong became the first person to walk on the Moon during the Apollo 11 mission on July 20, 1969.
+You: Goodbye!

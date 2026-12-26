@@ -1,0 +1,26 @@
+[01:24:25] Qwen/Qwen2.5-0.5B-Instruct | 8892 labelled answers, hallucination rate 74.9% | layers 0..24 | cuda
+[01:24:51] seed 0: MLP test AUROC 0.8006 (val 0.8097, epoch 2) | entropy 0.6532 | ppl 0.6585 | logreg 0.7551 | T=1.19 tau=0.843
+[01:25:14] seed 1: MLP test AUROC 0.7849 (val 0.7968, epoch 3) | entropy 0.6515 | ppl 0.6557 | logreg 0.7411 | T=1.64 tau=0.853
+[01:25:36] seed 2: MLP test AUROC 0.8052 (val 0.8017, epoch 2) | entropy 0.6678 | ppl 0.6712 | logreg 0.7467 | T=1.16 tau=0.863
+[01:26:04] seed 3: MLP test AUROC 0.7913 (val 0.7985, epoch 12) | entropy 0.6616 | ppl 0.6636 | logreg 0.7842 | T=5.04 tau=0.855
+[01:26:28] seed 4: MLP test AUROC 0.8003 (val 0.8025, epoch 2) | entropy 0.6446 | ppl 0.6490 | logreg 0.7628 | T=1.15 tau=0.846
+[01:26:28] E3 ablations
+[01:27:29]   answer-mean, layers [12, 16, 20] (main)                 AUROC 0.7977 ± 0.0122
+[01:28:32]   answer-last-token, layers [12, 16, 20]                  AUROC 0.7786 ± 0.0064
+[01:29:37]   PRE-GENERATION (prompt last token), layers [12, 16, 20] AUROC 0.7738 ± 0.0062
+[01:30:38]   last layer only [24]                                    AUROC 0.7719 ± 0.0021
+[01:32:02]   late layers [21..24]                                    AUROC 0.7637 ± 0.0053
+[01:33:17]   single middle layer [12]                                AUROC 0.7981 ± 0.0066
+[01:34:38]   every 4th layer                                         AUROC 0.7921 ± 0.0108
+[01:36:40]   + SupCon loss (w=0.3)                                   AUROC 0.7904 ± 0.0107
+[01:37:50]   linear head (no hidden layers)                          AUROC 0.7920 ± 0.0087
+[01:37:50] E4 cross-dataset (leave-one-dataset-out)
+[01:38:58]   held-out nq       : unseen 0.7587 | seen 0.7768 | entropy 0.6675
+[01:40:01]   held-out sciq     : unseen 0.6455 | seen 0.6565 | entropy 0.6097
+[01:40:54]   held-out triviaqa : unseen 0.7246 | seen 0.8065 | entropy 0.6522
+[01:40:54] E5 layer sweep
+[01:41:39]   best answer layer 12 (0.7981), best pre-generation layer 16 (0.7722)
+[01:41:39] Training deployed probes
+[01:42:09]   answer: test AUROC 0.8110, tau=0.843, FIR 0.101
+[01:42:43]   pre: test AUROC 0.7623, tau=0.947, FIR 0.024
+[01:42:46] Done → results\qwen2_5_0_5b/metrics.json, results\qwen2_5_0_5b/evaluation.png

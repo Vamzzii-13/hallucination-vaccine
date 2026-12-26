@@ -1,0 +1,29 @@
+[17:23:04] Qwen/Qwen2.5-0.5B-Instruct | 13633 labelled answers, hallucination rate 76.9% | layers 0..24 | cuda
+[17:24:13] seed 0: MLP test AUROC 0.8368 (val 0.8365, epoch 4) | entropy 0.6840 | ppl 0.6860 | logreg 0.8053 | T=1.57 b=+1.05 tau=0.847
+[17:25:02] seed 1: MLP test AUROC 0.8207 (val 0.8190, epoch 1) | entropy 0.6828 | ppl 0.6909 | logreg 0.7947 | T=1.16 b=+1.27 tau=0.853
+[17:25:55] seed 2: MLP test AUROC 0.8269 (val 0.8153, epoch 1) | entropy 0.7232 | ppl 0.7246 | logreg 0.7870 | T=1.06 b=+1.06 tau=0.870
+[17:26:57] seed 3: MLP test AUROC 0.8057 (val 0.8237, epoch 6) | entropy 0.6800 | ppl 0.6858 | logreg 0.7776 | T=2.36 b=+0.91 tau=0.840
+[17:27:52] seed 4: MLP test AUROC 0.8289 (val 0.8275, epoch 5) | entropy 0.6905 | ppl 0.6947 | logreg 0.8036 | T=2.25 b=+0.77 tau=0.863
+[17:27:52] E3 ablations
+[17:30:10]   answer-mean, layers [12, 16, 20] (main)                 AUROC 0.8281 ± 0.0066
+[17:32:43]   answer-last-token, layers [12, 16, 20]                  AUROC 0.8096 ± 0.0071
+[17:35:29]   PRE-GENERATION (prompt last token), layers [12, 16, 20] AUROC 0.8033 ± 0.0017
+[17:37:52]   last layer only [24]                                    AUROC 0.8042 ± 0.0106
+[17:40:16]   late layers [21..24]                                    AUROC 0.8079 ± 0.0130
+[17:42:42]   single middle layer [12]                                AUROC 0.8281 ± 0.0061
+[17:45:04]   every 4th layer                                         AUROC 0.8264 ± 0.0100
+[17:48:19]   + SupCon loss (w=0.3)                                   AUROC 0.8301 ± 0.0083
+[17:50:26]   linear head (no hidden layers)                          AUROC 0.8215 ± 0.0102
+[17:50:26] E4 cross-dataset (leave-one-dataset-out)
+[17:51:54]   held-out nq       : unseen 0.7713 | seen 0.7902 | entropy 0.6675
+[17:53:16]   held-out popqa    : unseen 0.8042 | seen 0.9181 | entropy 0.7607
+[17:54:42]   held-out sciq     : unseen 0.6354 | seen 0.6060 | entropy 0.6097
+[17:56:05]   held-out trap     : unseen 0.6994 | seen 0.9768 | entropy 0.7184
+[17:57:19]   held-out triviaqa : unseen 0.7386 | seen 0.8213 | entropy 0.6522
+[17:58:47]   held-out webq     : unseen 0.7329 | seen 0.7766 | entropy 0.6493
+[17:58:47] E5 layer sweep
+[18:00:17]   best answer layer 13 (0.8240), best pre-generation layer 15 (0.8083)
+[18:00:17] Training deployed probes
+[18:01:05]   answer: test AUROC 0.8368, tau=0.847, FIR 0.087
+[18:02:04]   pre: test AUROC 0.8056, tau=0.953, FIR 0.023
+[18:02:09] Done → results\qwen2_5_0_5b/metrics.json, results\qwen2_5_0_5b/evaluation.png

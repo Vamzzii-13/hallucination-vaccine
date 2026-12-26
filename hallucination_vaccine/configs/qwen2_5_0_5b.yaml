@@ -1,0 +1,48 @@
+# Hallucination-Vaccine config for Qwen2.5-0.5B-Instruct (the chatbot backbone in model.py)
+# Qwen2.5-0.5B: 24 transformer layers, hidden size 896.
+# hidden_states index 0 = embeddings, 1..24 = transformer layer outputs.
+
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct
+  dtype: bfloat16
+  num_layers: 24
+  hidden_size: 896
+  target_layers: [12, 16, 20]   # answer probe reads these layers (chosen by layer sweep / ablation)
+  pooling: resp_mean            # resp_mean | resp_last | prompt_last
+  pre_layers: [12, 16, 20]      # pre-generation probe (last prompt token)
+  router_layer: 12              # question-type router (last prompt token)
+
+data:
+  datasets: {triviaqa: 5000, nq: 2500, sciq: 1500}
+  max_new_tokens: 64
+  gen_batch_size: 32
+  seed: 42
+  out_dir: data/qwen2_5_0_5b
+  extra_datasets: {popqa: 2500, webq: 2000}   # more web QA data → data/qwen2_5_0_5b_web (extract_activations.py --extra)
+  extra_dirs: [data/qwen2_5_0_5b_traps, data/qwen2_5_0_5b_web]
+
+probe:
+  input_dim: 2688               # = hidden_size * len(target_layers)
+  hidden_dims: [512, 128]
+  dropout: 0.3
+
+training:
+  epochs: 60
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.01
+  patience: 10
+  val_frac: 0.15
+  test_frac: 0.15
+  supcon_weight: 0.0            # set by ablation; 0 = pure BCE
+  seeds: [0, 1, 2, 3, 4]
+  max_fir: 0.10                 # threshold calibration: refuse at most 10% of correct answers
+  oversample: {trap: 3}         # trap questions are rare (5%): weight them 3x in training
+
+inference:
+  threshold: 0.65               # overwritten by calibrated value stored in the checkpoint
+  pre_threshold: 0.90           # pre-generation early abstain (only when very sure)
+  max_new_tokens: 512
+  temperature: 0.3
+  top_p: 0.9
+  checkpoint_dir: checkpoints/qwen2_5_0_5b

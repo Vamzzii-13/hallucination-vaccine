@@ -1,0 +1,57 @@
+Training on: cuda (NVIDIA GeForce RTX 3050 Laptop GPU)
+Samples: 3985 (hallucinated 81.6%) | train 2789 val 598 test 598
+epoch   1 | loss 0.2204 | val AUROC 0.8384
+epoch   2 | loss 0.1591 | val AUROC 0.8447
+epoch   3 | loss 0.1177 | val AUROC 0.8490
+epoch   4 | loss 0.1009 | val AUROC 0.8618
+epoch   5 | loss 0.0735 | val AUROC 0.8425
+epoch   6 | loss 0.0593 | val AUROC 0.8480
+epoch   7 | loss 0.0478 | val AUROC 0.8326
+epoch   8 | loss 0.0430 | val AUROC 0.8396
+epoch   9 | loss 0.0480 | val AUROC 0.8278
+epoch  10 | loss 0.0320 | val AUROC 0.8390
+epoch  11 | loss 0.0212 | val AUROC 0.8446
+epoch  12 | loss 0.0250 | val AUROC 0.8261
+epoch  13 | loss 0.0253 | val AUROC 0.8380
+epoch  14 | loss 0.0208 | val AUROC 0.8388
+Early stopping (best epoch 4)
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "target_layers": [
+    12,
+    16,
+    20
+  ],
+  "device": "cuda",
+  "n_samples": 3985,
+  "hallucination_rate": 0.8155583437892095,
+  "split": {
+    "train": 2789,
+    "val": 598,
+    "test": 598
+  },
+  "best_epoch": 4,
+  "val_auroc": 0.8617734724292102,
+  "test_auroc": 0.8222615499254844,
+  "test_auprc": 0.950770454747357,
+  "test_auprc_random_baseline": 0.8160535117056856,
+  "test_at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.7926421404682275,
+    "precision": 0.9174311926605505,
+    "recall": 0.819672131147541,
+    "f1": 0.8658008658008658,
+    "flagged_frac": 0.7290969899665551
+  },
+  "test_at_0.65": {
+    "threshold": 0.65,
+    "accuracy": 0.7441471571906354,
+    "precision": 0.9328165374677002,
+    "recall": 0.7397540983606558,
+    "f1": 0.8251428571428572,
+    "flagged_frac": 0.6471571906354515
+  },
+  "entropy_baseline_test_auroc": 0.721274217585693,
+  "entropy_baseline_test_auprc": 0.91870437611057
+}
+Saved checkpoint → checkpoints\best_probe.pt

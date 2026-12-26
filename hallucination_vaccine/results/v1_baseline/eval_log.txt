@@ -1,0 +1,26 @@
+layer  0 | mean-pool 0.6323 | last-token 0.5665
+layer  1 | mean-pool 0.6914 | last-token 0.6368
+layer  2 | mean-pool 0.6777 | last-token 0.6263
+layer  3 | mean-pool 0.6860 | last-token 0.6390
+layer  4 | mean-pool 0.6990 | last-token 0.6724
+layer  5 | mean-pool 0.6961 | last-token 0.7113
+layer  6 | mean-pool 0.7135 | last-token 0.6782
+layer  7 | mean-pool 0.7423 | last-token 0.7150
+layer  8 | mean-pool 0.7513 | last-token 0.7025
+layer  9 | mean-pool 0.7555 | last-token 0.7119
+layer 10 | mean-pool 0.7549 | last-token 0.7401
+layer 11 | mean-pool 0.7612 | last-token 0.7548
+layer 12 | mean-pool 0.7941 | last-token 0.7663
+layer 13 | mean-pool 0.7985 | last-token 0.7715
+layer 14 | mean-pool 0.8069 | last-token 0.7854
+layer 15 | mean-pool 0.8027 | last-token 0.7933
+layer 16 | mean-pool 0.7904 | last-token 0.8172
+layer 17 | mean-pool 0.7799 | last-token 0.7658
+layer 18 | mean-pool 0.7791 | last-token 0.7623
+layer 19 | mean-pool 0.7539 | last-token 0.7517
+layer 20 | mean-pool 0.7356 | last-token 0.7761
+layer 21 | mean-pool 0.7800 | last-token 0.7770
+layer 22 | mean-pool 0.7700 | last-token 0.7725
+layer 23 | mean-pool 0.7695 | last-token 0.7775
+layer 24 | mean-pool 0.7636 | last-token 0.7949
+Wrote results\RESULTS.md
